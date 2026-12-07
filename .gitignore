@@ -1,0 +1,14 @@
+*
+!*/
+!*.py
+!*.sh
+!*.md
+!requirements.txt
+!.gitignore
+.venv/
+__pycache__/
+.pytest_cache/
+logs/
+report/
+slides/
+tests/
