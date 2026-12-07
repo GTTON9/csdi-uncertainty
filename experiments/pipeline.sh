@@ -47,6 +47,8 @@ train contam_s0 --seed 0 --contaminate 0.5
 run calib__contam_s0.csv calib --model contam_s0 --rates 0.3
 run probe__contam_s0.parquet grid --model contam_s0 --tag probe --mags 4 --vis 0 0.5 0.75 $Q
 run swap__contam_s0.parquet swap --model contam_s0 --kinds $SWAP --mags 4 --n-windows 150 $Q
+run e1__contam_s0.parquet grid --model contam_s0 --tag e1 --mags 1 2 4 --vis 0 0.25 0.5 0.75
+run deploy__contam_s0.parquet deploy --model contam_s0 --mags 2 4 $Q
 
 # ---------------------------------------------------------------- other seeds (M4 ensemble, seed band)
 for s in 1 2 3 4; do
@@ -75,6 +77,8 @@ done
 run calib__tnoise_s0.csv calib --model tnoise_s0 --noise t --rates 0.3
 run probe__tnoise_s0.parquet grid --model tnoise_s0 --tag probe --noise t --mags 4 --vis 0 0.5 $Q
 run swap__tnoise_s0.parquet swap --model tnoise_s0 --noise t --kinds $SWAP --mags 4 --n-windows 150 $Q
+run e1__tnoise_s0.parquet grid --model tnoise_s0 --noise t --tag e1 --mags 1 2 4 --vis 0 0.25 0.5 0.75
+run deploy__tnoise_s0.parquet deploy --model tnoise_s0 --noise t --mags 2 4 $Q
 
 # ---------------------------------------------------------------- R: ETTh1 transfer
 train etth1_s0 --dataset etth1
@@ -85,4 +89,6 @@ for m in etth1_s0 etth1_nofeat_s0; do
   run swap__$m.parquet swap --model $m --dataset etth1 --kinds level amplitude --mags 4 $Q
 done
 run calib__etth1_nofeat_s0.csv calib --model etth1_nofeat_s0 --dataset etth1 --rates 0.3
+run e1__etth1_s0.parquet grid --model etth1_s0 --dataset etth1 --tag e1 --mags 1 2 4 --vis 0 0.25 0.5 0.75
+run deploy__etth1_s0.parquet deploy --model etth1_s0 --dataset etth1 --mags 2 4 $Q
 echo "pipeline finished"
