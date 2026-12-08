@@ -31,7 +31,7 @@ analysis/
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 curl -L -o data/ETTh1.csv https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv
-bash experiments/pipeline.sh                  # ~12 h on Apple M4 Pro (MPS); restartable
+bash experiments/pipeline.sh
 .venv/bin/python analysis/summarize.py
 .venv/bin/python analysis/figures.py && .venv/bin/python analysis/examples.py
 .venv/bin/python analysis/tail_events.py
